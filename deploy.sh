@@ -16,9 +16,9 @@ git pull origin main
 
 echo "🔨 Building and restarting backend..."
 cd backend
-docker-compose down
-docker-compose build --no-cache
-docker-compose up -d
+docker compose down
+docker compose build --no-cache
+docker compose up -d
 
 echo "⏳ Waiting for backend to be ready..."
 sleep 5

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   db:
     image: postgres:16
@@ -12,7 +10,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5432:5432"        # change to "5433:5432" if 5432 is busy on your host
+      - "127.0.0.1:5432:5432"   # localhost only; use an SSH tunnel for remote DB access
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -22,6 +20,7 @@ services:
   app:
     build: .
     container_name: sms-backend
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
@@ -70,7 +69,7 @@ services:
       SURVEY_ACCESS_PASSWORD_HASH: ${SURVEY_ACCESS_PASSWORD_HASH:-}
       SURVEY_ACCESS_TOKEN_EXPIRATION_MS: ${SURVEY_ACCESS_TOKEN_EXPIRATION_MS:-1800000}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"   # localhost only; nginx proxies public traffic
 
 volumes:
   pgdata:
